@@ -150,7 +150,7 @@ export const InicioTab: React.FC<InicioTabProps> = ({
                       </span>
                     ) : isPostponed ? (
                       <span className="bg-[var(--copper)] text-[#fff8ef] font-black font-grotesk text-[10px] px-2 py-0.2 uppercase">
-                        APLAZADO A DICIEMBRE
+                        APLAZADO
                       </span>
                     ) : (
                       <span className="bg-[var(--neutral-badge)] text-black font-black font-grotesk text-[10px] px-2 py-0.2 uppercase animate-pulse">

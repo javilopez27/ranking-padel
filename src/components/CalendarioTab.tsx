@@ -155,7 +155,7 @@ export const CalendarioTab: React.FC<CalendarioTabProps> = ({
           >
             <div className="flex items-center gap-1.5">
               <AlertTriangle className="w-3.5 h-3.5" />
-              <span>APLAZADOS A DICIEMBRE ({postponedMatches.length})</span>
+              <span>APLAZADOS ({postponedMatches.length})</span>
             </div>
           </button>
         </div>
@@ -181,7 +181,7 @@ export const CalendarioTab: React.FC<CalendarioTabProps> = ({
         <div className="bg-[var(--surface-raised)] border-2 border-[var(--copper)] p-4 text-xs font-mono-code text-[var(--ink)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <span className="font-display text-xl font-black text-[var(--copper-ink)] uppercase block">
-              ZONA DE PARTIDOS APLAZADOS A DICIEMBRE
+              APLAZADOS
             </span>
             <span>Partidos que no se pudieron jugar en su semana y se recuperan antes del Draft Top 8.</span>
           </div>
@@ -244,7 +244,7 @@ export const CalendarioTab: React.FC<CalendarioTabProps> = ({
                       </span>
                     ) : isPostponed ? (
                       <span className="bg-[var(--copper)] text-[#fff8ef] font-black text-[10px] px-2 py-0.5 font-grotesk uppercase">
-                        ⚠️ APLAZADO A DICIEMBRE
+                        ⚠️ APLAZADO
                       </span>
                     ) : (
                       <span className="bg-[var(--neutral-badge)] text-black font-black text-[10px] px-2 py-0.5 font-grotesk uppercase animate-pulse">
