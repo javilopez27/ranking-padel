@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-25T23:18:41.032Z",
+  "updatedAt": "2026-11-30T22:18:21.783Z",
   "players": [
     {
       "id": 1,
@@ -621,8 +621,18 @@
         3,
         4
       ],
-      "sets": [],
-      "status": "postponed"
+      "sets": [
+        {
+          "games1": 3,
+          "games2": 6
+        },
+        {
+          "games1": 2,
+          "games2": 6
+        }
+      ],
+      "status": "completed",
+      "winnerTeam": 2
     },
     {
       "id": "m_8_1",
@@ -797,8 +807,22 @@
         10,
         1
       ],
-      "sets": [],
-      "status": "pending"
+      "sets": [
+        {
+          "games1": 3,
+          "games2": 6
+        },
+        {
+          "games1": 6,
+          "games2": 4
+        },
+        {
+          "games1": 4,
+          "games2": 6
+        }
+      ],
+      "status": "completed",
+      "winnerTeam": 2
     },
     {
       "id": "m_10_3",
