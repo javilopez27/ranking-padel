@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-02T21:28:27.427Z",
+  "updatedAt": "2026-12-04T19:04:02.546Z",
   "players": [
     {
       "id": 1,
@@ -904,8 +904,18 @@
         11,
         2
       ],
-      "sets": [],
-      "status": "postponed"
+      "sets": [
+        {
+          "games1": 6,
+          "games2": 0
+        },
+        {
+          "games1": 6,
+          "games2": 1
+        }
+      ],
+      "status": "completed",
+      "winnerTeam": 1
     },
     {
       "id": "m_11_3",
