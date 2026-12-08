@@ -38,6 +38,7 @@ function parseCsvLine(line: string): string[] {
     }
   }
 
+  if (quoted) throw new Error('CSV invalido: comillas sin cerrar.');
   values.push(current.trim());
   return values;
 }
@@ -50,7 +51,11 @@ function parseCsv(csv: string): Record<string, string>[] {
     .filter(Boolean);
 
   const [headerLine, ...rows] = lines;
+  if (!headerLine) throw new Error('El CSV esta vacio.');
   const headers = parseCsvLine(headerLine);
+  if (headers.join(',') !== 'id,status,winnerTeam,sets,playedDate,postponedNote,court') {
+    throw new Error('La cabecera del CSV no tiene el formato esperado.');
+  }
 
   return rows.map((line, rowIndex) => {
     const values = parseCsvLine(line);
@@ -111,6 +116,7 @@ function parseResultRow(row: Record<string, string>): ResultRow {
 
 function applyResults(league: LeagueData, results: ResultRow[]): LeagueData {
   const resultById = new Map(results.map((result) => [result.id, result]));
+  if (resultById.size !== results.length) throw new Error('Hay partidos duplicados en el CSV.');
 
   for (const match of league.matches) {
     if (!resultById.has(match.id)) throw new Error(`Falta el partido ${match.id} en data/resultados.csv.`);

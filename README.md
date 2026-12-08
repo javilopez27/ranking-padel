@@ -105,6 +105,20 @@ git push -u origin main
 
 En GitHub activa **Settings -> Pages -> Build and deployment -> Source -> GitHub Actions**.
 
+## Seguridad
+
+La web es publica y de solo lectura. Los cambios de resultados requieren acceso de escritura al repositorio; no hay claves API ni credenciales en el navegador.
+
+- Actions usa permisos por trabajo, acciones fijadas por SHA y credenciales de Git disponibles solo en el paso de guardado. La actualizacion manual solo se ejecuta en la rama principal.
+- Las dependencias se instalan sin scripts automaticos. El despliegue comprueba `npm audit --audit-level=high`; Dependabot propone actualizaciones semanales de npm y Actions, sin fusion automatica.
+- La compilacion incorpora una Content Security Policy: scripts y conexiones del mismo origen, sin scripts inline, objetos, formularios ni marcos. Se permiten Google Fonts y estilos inline necesarios para React y las animaciones.
+- Los datos se validan antes de publicar y al leerlos. Las fotos deben estar en `fotos_ranking`; se rechazan controles de texto, filas CSV duplicadas y entradas de mas de 200 caracteres. La descarga JSON tiene un limite de 128 KiB y 15 segundos.
+- El servidor de desarrollo escucha solo en localhost. No lo expongas a Internet.
+
+Comprobaciones: `npm test`, `npm run build` y `npm audit`. Los tests de seguridad ejercitan entradas malformadas en copias temporales, sin modificar los resultados reales.
+
+Limites: GitHub Pages no permite configurar desde este repositorio cabeceras HTTP propias como `frame-ancestors` (proteccion contra incrustacion) o `Permissions-Policy`. La CSP se aplica mediante una etiqueta meta en produccion; no sustituye esas cabeceras. La seguridad de la cuenta GitHub, sus colaboradores y las reglas de rama se administra en GitHub. Una auditoria sin avisos conocidos no garantiza ausencia de vulnerabilidades.
+
 ## Desarrollo local
 
 ```sh

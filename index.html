@@ -2,17 +2,9 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      // Apply the saved/system theme before React and styles paint.
-      (() => {
-        let saved;
-        try { saved = localStorage.getItem('padel-theme'); } catch {}
-        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
-          ? saved
-          : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      })();
-    </script>
+    <script src="./theme.js"></script>
     <title>Ranking Padel</title>
     <meta name="description" content="Ranking de padel individual para 12 jugadores con calendario, clasificacion en tiempo real y fase final Top 8." />
     <link rel="icon" type="image/png" href="./logo.png" />

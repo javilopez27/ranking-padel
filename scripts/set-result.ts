@@ -59,7 +59,11 @@ function normalizeSets(value: string) {
 
 function readInput(name: string, fallback = '') {
   const envName = `INPUT_${name.toUpperCase()}`;
-  return (process.env[envName] || fallback).trim();
+  const value = process.env[envName] || fallback;
+  if (value.length > 200 || /[\u0000-\u001f\u007f]/.test(value)) {
+    throw new Error(`${name}: maximo 200 caracteres y sin saltos de linea ni caracteres de control.`);
+  }
+  return value.trim();
 }
 
 const [argMatchId, argStatus, argWinnerTeam, argSets, argPlayedDate, argPostponedNote, argCourt] = process.argv.slice(2);
